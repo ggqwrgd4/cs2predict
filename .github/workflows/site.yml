@@ -3,7 +3,7 @@ name: Сайт і результати
 # Раз на 10 хв: бере результати з Liquipedia (один запит), перезбирає дані AI/експертів і публікує сайт.
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
