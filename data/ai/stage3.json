@@ -1,20 +1,115 @@
 {
   "stage": "stage3",
-  "generatedAt": "2026-11-28T13:33:57+02:00",
-  "summary": "Склад Stage 3 ще не відомий (Stage 2 триває), тому переглянуто лише 8 запрошених команд. Підтверджено дві речі: FURIA виграла BLAST Rivals Season 2 у Гонконзі (3:0 у фіналі проти Spirit), а MOUZ розгромила The MongolZ 3:0 на IEM Beijing. Обом дано невелику поправку за форму. Нових стендінів, проблем із візами чи хвороб не знайдено; стендіни Vitality та Legacy вже враховані вручну.",
-  "covered": ["mouz", "vit", "furia", "aurora", "spirit", "bb team", "falcons", "legacy"],
+  "generatedAt": "2026-12-01T19:43:23+02:00",
+  "summary": "Склад Stage 3 відомий, переглянуто всі 16 команд. Нових стендінів, проблем із візами чи хвороб не знайдено; стендіни Vitality, Legacy, FUT та Astralis уже враховані вручну. Невеликі поправки за свіжу форму: FURIA виграла BLAST Rivals (+), 100 Thieves без поразок пройшли кваліфікацію PGL Cluj-Napoca (+), G2 програли Falcons на BLAST Rivals (−), NIP розгромно програли Luminosity на Stake Ranked (−). Перемога MOUZ на IEM Beijing (8.11) уже старша за 21 день — поправку прибрано.",
+  "covered": [
+    "mouz",
+    "vit",
+    "furia",
+    "aurora",
+    "spirit",
+    "bb team",
+    "falcons",
+    "legacy",
+    "fut",
+    "g2",
+    "nip",
+    "1w",
+    "astralis",
+    "nemiga",
+    "100t",
+    "navi"
+  ],
   "adjustments": [
-    {"team": "furia", "factor": "form", "delta": 0.05, "confidence": 0.8,
-     "summary": "FURIA виграла BLAST Rivals Season 2 (15.11), у фіналі розгромила Spirit 3:0 — свіжа чемпіонська форма на поточному патчі.",
-     "evidence": [
-       {"url": "https://www.dust2.us/news/79958/fallen-and-furia-take-home-the-trophy-at-the-penultimate-event-of-his-career", "quote": "FURIA won BLAST Rivals Season 2 in Hong Kong", "date": "2026-11-15"},
-       {"url": "https://www.dust2.us/news/79958/fallen-and-furia-take-home-the-trophy-at-the-penultimate-event-of-his-career", "quote": "The grand final was a quick one as FURIA bested Spirit 3-0.", "date": "2026-11-15"}
-     ]},
-    {"team": "mouz", "factor": "form", "delta": 0.04, "confidence": 0.7,
-     "summary": "MOUZ 8.11 на IEM Beijing перемогла The MongolZ 3:0 (Bo5) — сильна форма після рейтингу 2 листопада.",
-     "evidence": [
-       {"url": "https://www.dust2.us/matches/2400011/the-mongolz-vs-mouz", "quote": "The CS2 match between The MongolZ and MOUZ is a part of IEM Beijing 2026 and was played November 8, 2026 02:30AM", "date": "2026-11-08"},
-       {"url": "https://www.dust2.us/matches/2400011/the-mongolz-vs-mouz", "quote": "The MongolZ 0 - 3 MOUZ", "date": "2026-11-08"}
-     ]}
-  ]
+    {
+      "team": "furia",
+      "factor": "form",
+      "delta": 0.05,
+      "confidence": 0.9,
+      "summary": "FURIA виграла BLAST Rivals Season 2 (15.11), у фіналі розгромила Spirit 3:0 — свіжа чемпіонська форма.",
+      "evidence": [
+        {
+          "url": "https://www.dust2.us/news/79958/fallen-and-furia-take-home-the-trophy-at-the-penultimate-event-of-his-career",
+          "quote": "FURIA won BLAST Rivals Season 2 in Hong Kong.",
+          "date": "2026-11-15"
+        },
+        {
+          "url": "https://www.dust2.us/news/79958/fallen-and-furia-take-home-the-trophy-at-the-penultimate-event-of-his-career",
+          "quote": "The grand final was a quick one as FURIA bested Spirit 3-0.",
+          "date": "2026-11-15"
+        }
+      ]
+    },
+    {
+      "team": "100t",
+      "factor": "form",
+      "delta": 0.03,
+      "confidence": 0.8,
+      "summary": "100 Thieves без поразок (3:0) пройшли закриту кваліфікацію PGL Cluj-Napoca 2027, обігравши Eternal Fire, PARIVISION і fnatic.",
+      "evidence": [
+        {
+          "url": "https://www.dust2.us/news/80012/100-thieves-qualify-for-pgl-cluj-napoca-2027-with-wins-over-parivision-fnatic",
+          "quote": "100 Thieves have earned a spot in PGL Cluj-Napoca becoming the 15th of 16 teams to earn a spot at the event.",
+          "date": "2026-11-17"
+        },
+        {
+          "url": "https://www.dust2.us/news/80012/100-thieves-qualify-for-pgl-cluj-napoca-2027-with-wins-over-parivision-fnatic",
+          "quote": "100 Thieves went 3-0 in the PGL qualifier.",
+          "date": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "team": "g2",
+      "factor": "form",
+      "delta": -0.02,
+      "confidence": 0.7,
+      "summary": "G2 на BLAST Rivals (13.11) програли Falcons 1:2 і вибули — слабша форма на поточному патчі.",
+      "evidence": [
+        {
+          "url": "https://www.dust2.us/matches/2400205/g2-vs-falcons",
+          "quote": "The CS2 match between G2 and Falcons is a part of BLAST Rivals 2026 Season 2 and was played November 13, 2026 05:55AM",
+          "date": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "team": "nip",
+      "factor": "form",
+      "delta": -0.03,
+      "confidence": 0.75,
+      "summary": "NIP 18.11 на Stake Ranked Episode 6 розгромно програли Luminosity 0:2 у півфіналі верхньої сітки.",
+      "evidence": [
+        {
+          "url": "https://www.dust2.us/news/80061/luminosity-sweep-nip-move-on-to-stake-ranked-episode-6-upper-final",
+          "quote": "Luminosity have continued their winning ways at Stake Ranked Episode 6, this time taking down NIP in the upper semifinal.",
+          "date": "2026-11-18"
+        },
+        {
+          "url": "https://www.dust2.us/news/80061/luminosity-sweep-nip-move-on-to-stake-ranked-episode-6-upper-final",
+          "quote": "This series was smoother than Luminosity's 2-1 win over GamerLegion, as the former swept NIP in this round.",
+          "date": "2026-11-18"
+        }
+      ]
+    }
+  ],
+  "ownCard": {
+    "p30": [
+      "mouz",
+      "furia"
+    ],
+    "adv": [
+      "aurora",
+      "spirit",
+      "bb team",
+      "vit",
+      "falcons",
+      "fut"
+    ],
+    "p03": [
+      "100t",
+      "astralis"
+    ]
+  },
+  "ownCardNote": "Картка збігається з оптимальною моделі: 3:0 — два найсильніші інвайти MOUZ і FURIA (у FURIA ще й свіжий титул BLAST Rivals), 3:1–3:2 — решта сильних інвайтів плюс FUT як найімовірніший прохідний зі Stage 2, 0:3 — 100 Thieves і Astralis (найслабші за рейтингом, в Astralis стендін). Новини не дали причини відступати від цифр."
 }
