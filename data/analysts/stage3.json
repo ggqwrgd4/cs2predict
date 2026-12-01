@@ -1,0 +1,17 @@
+{
+  "stage": "stage3",
+  "collectedAt": "2026-12-01T19:46:52+02:00",
+  "note": "Картки творців NartOutHere, MonosCZE та ErixonCS — з огляду SkinsMonkey (записані наприкінці Stage 2); картка TalkEsport видна лише в результатах пошуку (сторінка не відкрилась), тому без посилання.",
+  "boards": [
+    {"analyst": "NartOutHere", "group": "NartOutHere", "sourceUrl": "https://skinsmonkey.com/blog/singapore-major-stage-3-pickem-predictions/", "publishedAt": "2026-12-01",
+     "p30": ["furia", "spirit"], "adv": ["mouz", "vit", "aurora", "bb team", "fut", "falcons"], "p03": ["astralis", "1w"]},
+    {"analyst": "MonosCZE", "group": "MonosCZE", "sourceUrl": "https://skinsmonkey.com/blog/singapore-major-stage-3-pickem-predictions/", "publishedAt": "2026-12-01",
+     "p30": ["furia", "mouz"], "adv": ["vit", "aurora", "spirit", "bb team", "fut", "falcons"], "p03": ["astralis", "nip"]},
+    {"analyst": "ErixonCS", "group": "ErixonCS", "sourceUrl": "https://skinsmonkey.com/blog/singapore-major-stage-3-pickem-predictions/", "publishedAt": "2026-12-01",
+     "p30": ["mouz", "furia"], "adv": ["bb team", "vit", "spirit", "aurora", "1w", "navi"], "p03": ["legacy", "100t"]},
+    {"analyst": "Pley (Frost)", "group": "Pley (Frost)", "sourceUrl": "https://pley.gg/cs2/major-pickem-stage-3/", "publishedAt": "2026-12-01",
+     "p30": ["furia", "spirit"], "adv": ["mouz", "vit", "falcons", "bb team", "fut", "g2"], "p03": ["legacy", "100t"]},
+    {"analyst": "TalkEsport", "group": "TalkEsport",
+     "p30": ["vit", "spirit"], "adv": ["falcons", "mouz", "furia", "g2", "fut", "aurora"], "p03": ["bb team", "100t"]}
+  ]
+}
