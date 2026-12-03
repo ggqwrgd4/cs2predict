@@ -109,7 +109,7 @@
 
   // ------------------------------------------------- сайт без сервера (GitHub Pages) ---
   // Сторінка, зібрана scripts/build_site.py, працює без server.py: результати — з data/results.json
-  // (його оновлює GitHub раз на 10 хв), AI й експерти — з data/insights.json, профілі й картки — у браузері.
+  // (його оновлює GitHub раз на 5 хв), AI й експерти — з data/insights.json, профілі й картки — у браузері.
   var STATIC = !!window.CS2P_STATIC;
   // Версія збірки (scripts/build_site.py): після оновлення сайту браузер не змішує старі й нові файли.
   var WORKER_URL = 'web/worker.js' + (window.CS2P_V ? '?v=' + encodeURIComponent(window.CS2P_V) : '');
@@ -397,7 +397,7 @@
     $('refreshBtn').classList.toggle('spin', mode === 'loading');
     if (mode === 'loading') { dot.className = 'dot loading'; txt.textContent = 'Оновлюю…'; return; }
     var d = parseDate(m.fetchedAt);
-    if (m.stale || m.failed) { dot.className = 'dot stale'; txt.textContent = isNaN(d) ? 'Немає даних' : 'Офлайн · дані на ' + fmtWhen(d); }
+    if ((m.stale || m.failed) && staleFor(m.fetchedAt)) { dot.className = 'dot stale'; txt.textContent = isNaN(d) ? 'Немає даних' : 'Офлайн · дані на ' + fmtWhen(d); }
     else { dot.className = 'dot ok'; txt.textContent = isNaN(d) ? 'Оновлено' : 'Оновлено о ' + fmtTime(d); }
   }
 
@@ -1070,6 +1070,13 @@
       'Рекомендація, AI та експерти рахуються за реальними даними.</span><button class="btn sm" data-act="wi-reset">Скинути</button>';
   }
 
+  // Один пропущений запит (Liquipedia відповіла «забагато запитів» або файл саме перевикладався) — не тривога:
+  // попереджаємо, лише коли дані справді старі (сайт для друзів оновлюється раз на 5 хв).
+  function staleFor(at) {
+    var d = parseDate(at);
+    return isNaN(d) || Date.now() - d.getTime() > 20 * 60 * 1000;
+  }
+
   function renderHead() {
     var st = state.stage;
     if (st === PO) { renderHeadPO(); return; }
@@ -1097,7 +1104,7 @@
     var alerts = [], lv = (state.live && state.live[st]) || {};
     if (state.profilesError) alerts.push(['critical', 'Профілі: ' + state.profilesError]);
     if (!state.live && state.meta.failed) alerts.push(['critical', STATIC ? 'Не вдалося завантажити результати матчів. Онови сторінку трохи згодом.' : 'Немає даних про матчі: сервер не відповідає. Перевір, що вікно start.command відкрите, і онови сторінку.']);
-    else if (state.meta.stale) {
+    else if (state.meta.stale && staleFor(state.meta.fetchedAt)) {
       var fd = parseDate(state.meta.fetchedAt);
       alerts.push(['', 'Немає зв\'язку з Liquipedia' + (isNaN(fd) ? '' : ' — показуємо дані на ' + fmtWhen(fd) + ' (' + fmtAgo(Date.now() - fd.getTime()) + ')') + '. Сайт сам спробує ще раз.']);
     }
