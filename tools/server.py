@@ -185,11 +185,22 @@ def _int(v):
         return 0
 
 
+# Liquipedia інколи пише ту саму команду під іншою назвою (Stage 3, раунд 3: «betboom» замість «bb team»).
+TEAM_ALIASES = {"betboom": "bb team"}
+
+
+def _canon(t):
+    """Назва команди з Liquipedia -> id з data/teams.json (малими літерами, з урахуванням аліасів)."""
+    t = (t or "").strip().lower()
+    return TEAM_ALIASES.get(t, t)
+
+
 def _team(v):
     m = re.search(r"\{\{\s*TeamOpponent\s*\|([^|}]*)", v or "")
     t = m.group(1).strip().lower() if m else ""
     if t.startswith("team="):                    # іменований варіант {{TeamOpponent|team=…}}
         t = t[5:].strip()
+    t = _canon(t)
     return t if t and t not in ("tbd", "tba") else None
 
 
@@ -270,12 +281,12 @@ def parse_seeds(wikitext):
         ents = re.findall(r"\{\{\s*TeamOpponent\s*\|([^|}]*)\|\s*tiebreaker\s*=\s*(\d+)\s*\}\}", found[0][1])
         if ents:
             top = max(int(t) for _, t in ents)
-            return [{"id": (i.strip().lower() or None), "seed": top + 1 - int(t)} for i, t in ents]
+            return [{"id": (_canon(i) or None), "seed": top + 1 - int(t)} for i, t in ents]
     # Старіший формат (2024–2025): {{SwissTableLeague |teamN=... |temp_tieN=...}}
     found = _templates(wikitext, "SwissTableLeague")
     if found:
         prm = _params(found[0][1])
-        teams = {int(k[4:]): v.strip().lower() for k, v in prm.items() if re.fullmatch(r"team\d+", k)}
+        teams = {int(k[4:]): _canon(v) for k, v in prm.items() if re.fullmatch(r"team\d+", k)}
         ties = {int(k[8:]): _int(v) for k, v in prm.items() if re.fullmatch(r"temp_tie\d+", k)}
         if teams and len(ties) == len(teams):
             top = max(ties.values())
@@ -498,6 +509,9 @@ def _normalize_payload(p):
             continue
         ms = [m for m in st.get("matches") or [] if isinstance(m, dict)]
         for m in ms:
+            for k in ("a", "b", "winner"):           # знімок, зроблений до появи аліаса
+                if isinstance(m.get(k), str):
+                    m[k] = _canon(m[k]) or None
             m.setdefault("inferred", False)
             m.setdefault("walkover", False)
             m.setdefault("maps", [])
@@ -593,6 +607,35 @@ def _failed_payload(prev, exc):
     return payload
 
 
+# Запасне джерело: ті самі результати Liquipedia, які раз на кілька хвилин збирає GitHub для сайту друзів.
+# Беремо їх, лише коли Liquipedia не відповідає цьому Mac (наприклад, 429); на GitHub самих себе не питаємо.
+MIRROR_URL = "https://ggqwrgd4.github.io/cs2predict/data/results.json"
+
+
+def _from_mirror(prev):
+    if os.environ.get("GITHUB_ACTIONS") or os.environ.get("CS2P_NO_MIRROR"):
+        return None
+    try:
+        req = urllib.request.Request(MIRROR_URL + "?t=%d" % int(time.time()), headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            m = _normalize_payload(json.loads(r.read().decode("utf-8")))
+    except Exception as e:  # noqa: BLE001
+        sys.stderr.write("%s запасне джерело: %s\n" % (time.strftime("%H:%M:%S"), e))
+        return None
+    if not m or not m.get("fetchedAt") or m.get("stale"):
+        return None
+    def ts(x):
+        try:
+            return datetime.datetime.fromisoformat(str(x)).timestamp()
+        except ValueError:
+            return 0
+    if prev and prev.get("fetchedAt") and ts(prev["fetchedAt"]) >= ts(m["fetchedAt"]):
+        return None                               # у нас уже не старіше
+    m["stale"], m["error"] = False, None
+    m["via"] = "github"
+    return m
+
+
 def _backoff_delay(exc):
     """Скільки секунд не питати Liquipedia після цієї помилки (0 — помилка не про перевантаження)."""
     if getattr(exc, "code", None) not in (429, 503):
@@ -619,7 +662,7 @@ def _refresh(reuse_after=None):
         if prev is None:
             prev = _load_snapshot_file()
         left = _backoff["until"] - time.monotonic()
-        if left > 0:                              # Liquipedia просила почекати — не питаємо
+        if left > 0:                              # Liquipedia просила почекати — не питаємо (запасне джерело — нижче)
             payload = _failed_payload(prev, RuntimeError(
                 "забагато запитів, наступна спроба через %d хв" % max(1, int(left + 59) // 60)))
         else:
@@ -635,12 +678,15 @@ def _refresh(reuse_after=None):
                 _backoff.update(until=time.monotonic() + delay, n=_backoff["n"] + 1)
                 sys.stderr.write("%s Liquipedia: пауза %d хв\n" % (time.strftime("%H:%M:%S"), delay // 60))
             payload = _failed_payload(prev, e)
-        else:
-            if not payload["stale"]:
-                try:
-                    _write_json_atomic(_snapshot_path(), payload)
-                except OSError as e:
-                    sys.stderr.write("%s кеш не записано: %s\n" % (time.strftime("%H:%M:%S"), e))
+        if payload.get("stale"):
+            mirror = _from_mirror(prev)
+            if mirror:
+                payload = mirror
+        if not payload.get("stale"):
+            try:
+                _write_json_atomic(_snapshot_path(), payload)
+            except OSError as e:
+                sys.stderr.write("%s кеш не записано: %s\n" % (time.strftime("%H:%M:%S"), e))
         with _lock:
             _mem["payload"] = payload
             _mem["done"] = time.monotonic()
